@@ -1,0 +1,41 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Conda
+conda-meta/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# AI models and caches
+.cache/
+models/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# Logs
+*.log
+docker-build.log
+
+# IDE
+.vscode/
+.idea/
+
+# Uploaded documents
+uploads/
+data/private/
