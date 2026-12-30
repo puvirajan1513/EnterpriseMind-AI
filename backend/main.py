@@ -14,6 +14,19 @@ app = FastAPI(
     description="Agentic AI platform for document and SQL analytics",
     version="1.1.0"
 )
+@app.get("/")
+def home():
+    return {
+        "project": "EnterpriseMind AI 2.0",
+        "status": "running",
+        "description": (
+            "Agentic AI platform with RAG, "
+            "LangGraph, SQL analytics and FastAPI"
+        ),
+        "api_documentation": "/docs",
+        "health_check": "/health"
+    }
+
 
 
 # In-memory session storage.
