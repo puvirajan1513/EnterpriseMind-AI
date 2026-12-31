@@ -7,7 +7,9 @@ from pydantic import BaseModel, Field
 from document_loader import extract_pdf, chunk_pages
 from vector_store import VectorStore
 from workflows.agent_graph import agent_graph
+import logging
 
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="EnterpriseMind AI API",
@@ -99,6 +101,8 @@ async def upload_document(file: UploadFile = File(...)):
         }
 
     except Exception as error:
+        logger.exception("PDF processing failed")
+
         raise HTTPException(
             status_code=400,
             detail="Could not process the PDF."
